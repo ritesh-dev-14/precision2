@@ -128,9 +128,9 @@ export default function Navbar() {
               key={path}
               to={path}
               className={({ isActive }) =>
-                `text-xs uppercase font-bold tracking-widest transition-colors py-1 relative ${isActive
-                  ? "text-[#0284c7] after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-[#0284c7]"
-                  : "text-slate-600 hover:text-slate-900"
+                `relative py-1 text-xs uppercase font-bold tracking-widest transition-colors after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[#0284c7] after:transition-transform after:duration-300 hover:after:scale-x-100 ${isActive
+                  ? "text-[#0284c7] hover:text-sky-700 after:scale-x-100"
+                  : "text-slate-600 hover:text-[#0284c7]"
                 }`
               }
             >
@@ -175,7 +175,7 @@ export default function Navbar() {
                 to={path}
                 onClick={() => setOpen(false)}
                 className={({ isActive }) =>
-                  `text-sm font-bold tracking-wider uppercase py-2 border-b border-slate-100 ${isActive ? "text-[#0284c7]" : "text-slate-700"
+                  `relative block text-sm font-bold tracking-wider uppercase py-2 border-b border-slate-100 transition-colors after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[#0284c7] after:transition-transform after:duration-300 hover:after:scale-x-100 ${isActive ? "text-[#0284c7] hover:text-sky-700 after:scale-x-100" : "text-slate-700 hover:text-[#0284c7]"
                   }`
                 }
               >

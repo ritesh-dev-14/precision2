@@ -272,3 +272,143 @@ td { padding: 15px 12px; border-top: 1px solid var(--line); white-space: nowrap;
   color: #0ea5e9;
   font-weight: 500;
 }
+
+/* Keep page content within the viewport while allowing long pages to scroll normally. */
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+main,
+section,
+.container,
+.products-catalogue-grid,
+.catalogue-content,
+.product-row,
+.product-row-wrapper,
+.expanded-details,
+.product-accordion-main,
+.product-accordion-info {
+  min-width: 0;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+p,
+a,
+li,
+td {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 800px) {
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  .page-hero h1 {
+    font-size: clamp(36px, 10vw, 51px);
+  }
+
+  .product-nav nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+  }
+
+  .product-nav a {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .product-row--detail {
+    grid-template-columns: 30px minmax(0, 1fr);
+  }
+
+  .product-row--detail .view-details {
+    grid-column: 2;
+    grid-row: auto;
+    justify-self: start;
+    margin-top: 10px;
+    writing-mode: horizontal-tb;
+    white-space: normal;
+  }
+
+  .product-hover-image {
+    display: none;
+  }
+
+  .product-accordion-header,
+  .product-accordion-main {
+    min-width: 0;
+  }
+
+  .product-accordion-header {
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 1rem;
+  }
+
+  .product-accordion-main {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .product-accordion-image {
+    width: min(200px, 100%);
+  }
+
+  .product-tabs,
+  .expanded-tabs {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+
+  .tab-content {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .page-hero h1 br,
+  .enquiry h2 br,
+  .section-copy h2 br,
+  .about-statement h2 br,
+  .mission-intro h2 br {
+    display: none;
+  }
+
+  .hero-actions,
+  .enquiry-contact,
+  .footer-bottom > div {
+    flex-wrap: wrap;
+  }
+
+  .technical-heading span {
+    overflow-wrap: anywhere;
+  }
+
+  .contact-method {
+    padding: 20px;
+  }
+
+  .commitments-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .commitment:nth-child(n) {
+    padding: 22px 0;
+    border-left: 0;
+  }
+}
